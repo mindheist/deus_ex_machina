@@ -1,32 +1,54 @@
 # Dues Ex Machina
 
-Starter repository for an iOS game built with **SwiftUI + SpriteKit**.
+Unity + C# starter repository for a narrative systems game.
 
 ## Project goal
 
-Build a narrative-driven game where systems gameplay and story progression can evolve independently.
+Build a narrative-driven game where systemic gameplay and story progression can evolve independently.
 
 ## Current scaffold
 
-This repo includes:
+This repo now includes a Unity project baseline with:
 
-- `project.yml` for [XcodeGen](https://github.com/yonaskolb/XcodeGen)
-- `Sources/App` with the app entry point and SwiftUI container view
-- `Sources/Game` with a starter `SpriteKit` scene
-- `Sources/Shared` with lightweight game state model
-- `Tests` with a basic unit test for game state behavior
+- `Assets/Scripts/Core` for shared state and bootstrapping
+- `Assets/Scripts/Gameplay` for moment-to-moment game logic
+- `Assets/Scripts/UI` for HUD and title prompt behavior
+- `ProjectSettings` and `Packages` configured for a fresh Unity project
 
-## Quick start
+Core gameplay prototype in scripts:
+- Move player with **WASD** / **Arrow keys**
+- Collect resource orbs to advance score
+- Complete objective to trigger chapter progression
 
-1. Install XcodeGen (once):
-   - `brew install xcodegen`
-2. Generate the Xcode project from repo root:
-   - `xcodegen generate`
-3. Open `DuesExMachina.xcodeproj` in Xcode.
-4. Run the `DuesExMachina` scheme on an iOS simulator.
+## Open in Unity
+
+1. Install Unity Hub.
+2. Install Unity Editor `6000.0.33f1` (or update `ProjectSettings/ProjectVersion.txt` to your preferred installed version).
+3. In Unity Hub, click **Add** and select this repository folder.
+4. Open the project.
+
+## Scene setup (first run)
+
+Create a new scene `Assets/Scenes/Main.unity` and wire objects:
+
+1. **GameController** (empty GameObject)
+   - Add `GameBootstrap` + `GameController` + `TitlePrompt` scripts.
+2. **Player**
+   - Add `SpriteRenderer`, `CircleCollider2D`, `Rigidbody2D` (Body Type: Dynamic, Gravity Scale: 0).
+   - Add `PlayerController`.
+3. **HUD Canvas**
+   - Add a Canvas and two TextMeshProUGUI labels (Objective + Score).
+   - Add `HUDController` and assign label references.
+4. **Resource Orbs**
+   - Add several circle/sprite objects with `CircleCollider2D` (Is Trigger: true).
+   - Add `ResourceOrb` script on each orb.
+5. Assign references in `GameController`:
+   - `PlayerController`, `HUDController`, and all `ResourceOrb` instances.
+
+Then press Play.
 
 ## Suggested next steps
 
-- Replace the placeholder scene label with your first playable interaction.
-- Add input handling and camera/level setup in `GameScene`.
-- Expand `GameState` into inventory/quest/progression systems.
+- Save/load game state to JSON.
+- Add chapter data using ScriptableObjects.
+- Add dialogue and encounter systems on top of `GameState`.

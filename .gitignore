@@ -1,19 +1,35 @@
 .DS_Store
 
-# Xcode user and build data
-DerivedData/
-build/
-*.xcworkspace
-xcuserdata/
-*.xcuserstate
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
 
-# Swift Package Manager
-.build/
-Packages/
-Package.resolved
+# Auto-generated Visual Studio / Rider files
+*.csproj
+*.sln
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
 
-# Fastlane
-fastlane/report.xml
-fastlane/Preview.html
-fastlane/screenshots/**/*.png
-fastlane/test_output
+# Unity meta backup files
+*.bak
+*.tmp
+*.temp
+
+# Addressables / cache
+MemoryCaptures/
+
+# OS/editor artifacts
+.vscode/
+.idea/
